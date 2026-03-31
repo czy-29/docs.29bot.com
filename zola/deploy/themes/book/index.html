@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-gb">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Everything you need to make a static site engine in one binary.">
+        <meta name="author" content="Vincent Prouillet">
+        <title>book | Zola </title>
+        <link rel="stylesheet" href="/site.css">
+        <link rel="icon" href="/favicon.ico">
+    </head>
+    <body>
+
+        <header>
+		<a class="header__logo white" href="&#x2F;"><img
+			src="/logos/Zola-logo-white.svg"
+			title="Zola main logo in white"
+			alt="Zola"
+			/></a>
+            <nav>
+                <ul>
+                    <li><a class="white" href="/documentation/" class="nav-link">Docs</a></li>
+                    <li><a class="white" href="/themes/" class="nav-link">Themes</a></li>
+                    <li><a class="white external" href="https://zola.discourse.group/" class="nav-link">Forum</a></li>
+                    <li><a class="white external" href="https://github.com/getzola/zola" class="nav-link">GitHub</a></li>
+                </ul>
+                <div class="search-container">
+                    <input id="search" type="search" placeholder="🔎 Search the docs">
+
+                    <div class="search-results">
+                        <div class="search-results__items"></div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <div class="content content--reversed">
+            
+    <div class="themes-container">
+        
+    <div class="theme-info">
+        <img src="&#x2F;themes&#x2F;book&#x2F;screenshot.png" class="thumb">
+        <div class="metadata">
+            <h1>book</h1>
+            <p>A book theme inspired from GitBook&#x2F;mdBook</p>
+            <p><b>Author:</b>
+            
+              <a href="https:&#x2F;&#x2F;www.vincentprouillet.com">Vincent Prouillet</a>
+            
+            </p>
+            
+              <p>This theme requires Zola version 0.17.0 and above</p>
+            
+            <p><b>License:</b> MIT</p>
+            <p><b>Homepage:</b> <a href="https:&#x2F;&#x2F;github.com&#x2F;getzola&#x2F;book">https:&#x2F;&#x2F;github.com&#x2F;getzola&#x2F;book</a></p>
+            
+              <p><b>Live Demo:</b> <a href="https:&#x2F;&#x2F;getzola.github.io&#x2F;book&#x2F;">https:&#x2F;&#x2F;getzola.github.io&#x2F;book&#x2F;</a></p>
+            
+            
+            <p><b>Last updated:</b> 2026-01-11T13:16:36+01:00</p>
+        </div>
+    </div>
+
+    <hr>
+    <h1 id="book">book</h1>
+<p>A theme based on <a class="external" rel="external" href="https://www.gitbook.com">Gitbook</a>, to write documentation
+or books.</p>
+<p><img src="https://github.com/Keats/book/blob/master/screenshot.png?raw=true" alt="book screenshot" /></p>
+<p>Demo: https://getzola.github.io/book/</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li>Installation</li>
+<li>Options
+<ul>
+<li>Numbered chapters</li>
+</ul>
+</li>
+</ul>
+<h2 id="installation">Installation</h2>
+<p>First download this theme to your <code>themes</code> directory:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">$</span><span style="color: #A6E3A1;"> cd themes</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">$</span><span style="color: #A6E3A1;"> git clone https://github.com/getzola/book.git</span></span></code></pre>
+<p>and then enable it in your <code>config.toml</code>:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="toml"><span class="giallo-l"><span>theme</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;book&quot;</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Optional, if you want search</span></span>
+<span class="giallo-l"><span>build_search_index</span><span style="color: #94E2D5;"> =</span><span style="color: #FAB387;"> true</span></span></code></pre><h2 id="usage">Usage</h2>
+<p>Book will generate a book from the files you place in the <code>content</code> directory.  Your book
+can have two levels of hierarchy: chapters and subchapters.</p>
+<p>Each chapter should be a <code>section</code> within the Gutenberg site and should have an <code>_index.md</code>
+file that sets its <code>weight</code> front-matter variable to its chapter number.  For example,
+chapter 2 should have <code>weight = 2</code>.  Additionally, each chapter should also set the
+<code>sort_by = "weight"</code> in its front matter.</p>
+<p>Each subchapter should be a <code>page</code> and should have its <code>weight</code> variable set to the subchapter
+number.  For example, subchapter 3.4 should have <code>weight = 4</code>.</p>
+<p>Finally, you should create an <code>_index.md</code> file and set the <code>redirect_to</code> front-matter variable
+to redirect to the first section of your content.  For example, if your first section has the
+slug <code>introduction</code>, then you would set <code>redirect_to = "introduction"</code>.</p>
+<h2 id="options">Options</h2>
+<h3 id="numbered-chapters">Numbered chapters</h3>
+<p>By default, the <code>book</code> theme will number the chapters and pages in the left menu.
+You can disable that by setting the <code>book_number_chapters</code> in <code>extra</code>:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="toml"><span class="giallo-l"><span>book_number_chapters</span><span style="color: #94E2D5;"> =</span><span style="color: #FAB387;"> false</span></span></code></pre><h3 id="current-section-pages-only">Current section pages only</h3>
+<p>By default, the <code>book</code> theme will list all the pages in the current section.
+You can disable that by setting the <code>book_only_current_section_pages</code> in <code>extra</code>:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="toml"><span class="giallo-l"><span>book_only_current_section_pages</span><span style="color: #94E2D5;"> =</span><span style="color: #FAB387;"> false</span></span></code></pre>
+
+    </div>
+
+        </div>
+        <footer>
+            ©2017-2026 — <a class="white" href="https://www.vincentprouillet.com">Vincent Prouillet</a> and <a class="white" href="https://github.com/getzola/zola/graphs/contributors">contributors</a>
+        </footer>
+
+        <script type="text/javascript" src="/elasticlunr.min.js"></script>
+        <script type="text/javascript" src="/search.js"></script>
+    </body>
+</html>

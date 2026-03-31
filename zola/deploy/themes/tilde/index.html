@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-gb">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Everything you need to make a static site engine in one binary.">
+        <meta name="author" content="Vincent Prouillet">
+        <title>tilde | Zola </title>
+        <link rel="stylesheet" href="/site.css">
+        <link rel="icon" href="/favicon.ico">
+    </head>
+    <body>
+
+        <header>
+		<a class="header__logo white" href="&#x2F;"><img
+			src="/logos/Zola-logo-white.svg"
+			title="Zola main logo in white"
+			alt="Zola"
+			/></a>
+            <nav>
+                <ul>
+                    <li><a class="white" href="/documentation/" class="nav-link">Docs</a></li>
+                    <li><a class="white" href="/themes/" class="nav-link">Themes</a></li>
+                    <li><a class="white external" href="https://zola.discourse.group/" class="nav-link">Forum</a></li>
+                    <li><a class="white external" href="https://github.com/getzola/zola" class="nav-link">GitHub</a></li>
+                </ul>
+                <div class="search-container">
+                    <input id="search" type="search" placeholder="🔎 Search the docs">
+
+                    <div class="search-results">
+                        <div class="search-results__items"></div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <div class="content content--reversed">
+            
+    <div class="themes-container">
+        
+    <div class="theme-info">
+        <img src="&#x2F;themes&#x2F;tilde&#x2F;screenshot.png" class="thumb">
+        <div class="metadata">
+            <h1>tilde</h1>
+            <p>Simple theme to match the dracula tilde css</p>
+            <p><b>Author:</b>
+            
+              <a href="https:&#x2F;&#x2F;tilde.team&#x2F;~savoy&#x2F;">savoy</a>
+            
+            </p>
+            
+              <p>This theme requires Zola version 0.4.0 and above</p>
+            
+            <p><b>License:</b> GPLv3</p>
+            <p><b>Homepage:</b> <a href="https:&#x2F;&#x2F;git.sr.ht&#x2F;~savoy&#x2F;tilde">https:&#x2F;&#x2F;git.sr.ht&#x2F;~savoy&#x2F;tilde</a></p>
+            
+              <p><b>Live Demo:</b> <a href="https:&#x2F;&#x2F;savoy.srht.site&#x2F;blog-demo">https:&#x2F;&#x2F;savoy.srht.site&#x2F;blog-demo</a></p>
+            
+            
+            <p><b>Last updated:</b> 2023-10-25T10:44:26-05:00</p>
+        </div>
+    </div>
+
+    <hr>
+    <h1 id="tilde">tilde</h1>
+<p>Lightweight and minimal blog theme for the <a class="external" rel="external" href="https://www.getzola.org/">Zola</a>
+static site generator.</p>
+<p>Live demo is available here:
+<a class="external" rel="external" href="https://savoy.srht.site/blog-demo">https://savoy.srht.site/blog-demo</a></p>
+<p><img src="/themes/tilde/screen_index.png" alt="" /></p>
+<p><img src="/themes/tilde/screen_post.png" alt="" /></p>
+<h2 id="installation">Installation</h2>
+<p><a class="external" rel="external" href="https://www.getzola.org/documentation/themes/installing-and-using-themes/">Theme documentation</a></p>
+<p>Clone this repository into your site's <code>themes</code> directory or add it as a
+submodule:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Clone into themes</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">$</span><span style="color: #A6E3A1;"> git clone https://git.sr.ht/~savoy/tilde themes/tilde</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Add as a submodule</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">$</span><span style="color: #A6E3A1;"> git submodule add https://git.sr.ht/~savoy/tilde themes/tilde</span></span></code></pre><h2 id="configuration">Configuration</h2>
+<p>This theme offers the following config options:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="toml"><span class="giallo-l"><span style="color: #9399B2;">[</span><span>extra</span><span style="color: #9399B2;">]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>homepage</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;&quot;</span><span style="color: #9399B2;font-style: italic;"> # author homepage</span></span>
+<span class="giallo-l"><span>subtitle</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;&quot;</span><span style="color: #9399B2;font-style: italic;"> # blog subtitle</span></span>
+<span class="giallo-l"><span>git_source</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;&quot;</span><span style="color: #9399B2;font-style: italic;"> # blog source code</span></span>
+<span class="giallo-l"><span>author</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;&quot;</span><span style="color: #9399B2;font-style: italic;"> # author name</span></span>
+<span class="giallo-l"><span>email</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;&quot;</span><span style="color: #9399B2;font-style: italic;"> # author email</span></span>
+<span class="giallo-l"><span>license</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;&quot;</span><span style="color: #9399B2;font-style: italic;"> # blog license</span></span></code></pre>
+
+    </div>
+
+        </div>
+        <footer>
+            ©2017-2026 — <a class="white" href="https://www.vincentprouillet.com">Vincent Prouillet</a> and <a class="white" href="https://github.com/getzola/zola/graphs/contributors">contributors</a>
+        </footer>
+
+        <script type="text/javascript" src="/elasticlunr.min.js"></script>
+        <script type="text/javascript" src="/search.js"></script>
+    </body>
+</html>
